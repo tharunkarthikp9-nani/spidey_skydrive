@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="bg"><stop stop-color="#315da7"/><stop offset="1" stop-color="#10234e"/></radialGradient><linearGradient id="body" x2="1" y2="1"><stop stop-color="#ff8790"/><stop offset=".48" stop-color="#ff3755"/><stop offset="1" stop-color="#a71949"/></linearGradient></defs>
+<path fill="url(#bg)" d="M0 0h400v300H0z"/>
+<g fill="none" stroke="#a5c9ff" stroke-width="1.2" opacity=".43">
+<path d="M210 135 0 0 M210 135 100 0 M210 135 208 0 M210 135 310 0 M210 135 400 0 M210 135 400 110 M210 135 400 215 M210 135 350 300 M210 135 205 300 M210 135 65 300 M210 135 0 220 M210 135 0 105"/>
+<path d="M168 108 Q183 111 188 108 Q200 110 210 98 Q223 110 239 105 Q249 112 258 112 Q254 126 267 135 Q257 146 258 158 Q242 156 235 170 Q220 165 209 178 Q196 165 182 167 Q175 154 162 156 Q166 143 153 135 Q166 121 168 108Z"/>
+<path d="M126 81 Q151 88 166 80 Q186 89 210 62 Q235 86 264 75 Q277 90 305 89 Q295 114 321 135 Q297 153 306 180 Q274 177 259 202 Q230 194 208 220 Q184 195 151 199 Q136 172 109 178 Q117 153 91 135 Q117 111 126 81Z"/>
+<path d="M78 50 Q112 64 140 49 Q172 63 209 23 Q251 60 287 44 Q317 67 354 60 Q336 103 377 135 Q342 161 353 204 Q310 201 284 237 Q243 227 207 265 Q171 229 122 234 Q98 195 58 199 Q70 161 31 135 Q70 104 78 50Z"/>
+</g>
+<g transform="translate(210 139) rotate(-12)">
+<g fill="none" stroke="#08152e" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M-12 -10 -40 -32 -52 -69 M-17 -1 -53 -16 -76 -42 M-16 10 -53 22 -73 50 M-11 20 -39 44 -50 76 M12 -10 40 -32 52 -69 M17 -1 53 -16 76 -42 M16 10 53 22 73 50 M11 20 39 44 50 76"/></g>
+<g fill="none" stroke="#ff5267" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M-12 -10 -40 -32 -52 -69 M-17 -1 -53 -16 -76 -42 M-16 10 -53 22 -73 50 M-11 20 -39 44 -50 76 M12 -10 40 -32 52 -69 M17 -1 53 -16 76 -42 M16 10 53 22 73 50 M11 20 39 44 50 76"/></g>
+<ellipse cy="12" rx="21" ry="32" fill="url(#body)" stroke="#09182e" stroke-width="4"/><circle cy="-20" r="15" fill="url(#body)" stroke="#09182e" stroke-width="4"/>
+<path d="M-17 0 Q0 10 17 0 M-19 14 Q0 24 19 14 M0 -16 V39" fill="none" stroke="#651a40" stroke-width="2"/>
+</g></svg>

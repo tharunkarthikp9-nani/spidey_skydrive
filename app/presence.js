@@ -47,7 +47,7 @@ function entries({ tr, busy, listening, fix, keys, updates, settings }) {
 class Presence {
   constructor({ state, choose, open, tr }) {
     Object.assign(this, { state, choose, open, tr });
-    this.tip = "Syam";
+    this.tip = "Tharun Karthik";
     ipcMain.on("menu:size", (event, height) => {
       if (event.sender !== this.menu?.webContents) return;
       if (Number.isFinite(height)) this.place(Math.ceil(height));
@@ -117,7 +117,7 @@ class Presence {
       transparent: true,
       resizable: true,
       show: false,
-      title: "Syam",
+      title: "Tharun Karthik",
       icon: path.join(__dirname, "../assets/syam.png"),
       webPreferences: { sandbox: true, contextIsolation: true },
     }));

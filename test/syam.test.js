@@ -32,7 +32,7 @@ test("Hinglish and Hindi shortcuts", () => {
   for (const [phrase, action, text] of [
     ["Notepad kholo", "open", "notepad"],
     ["Chrome kholo", "open", "chrome"],
-    ["Syam, likho Hello", "type", "Hello"],
+    ["Tharun, likho Hello", "type", "Hello"],
     ["लिखो नमस्ते", "type", "नमस्ते"],
     ["agla tab", "press", "ctrl+tab"],
   ]) {

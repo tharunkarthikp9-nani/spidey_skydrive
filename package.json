@@ -1,10 +1,10 @@
 {
-  "name": "syam",
-  "productName": "Syam",
-  "version": "0.6.2",
+  "name": "tharun-karthik-assistant",
+  "productName": "Tharun Karthik",
+  "version": "0.7.0",
   "private": true,
   "description": "Voice assistant for Windows and macOS in Hindi, English and Hinglish",
-  "author": "Syam",
+  "author": "Tharun Karthik",
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",
@@ -35,7 +35,7 @@
     "costs": "node scripts/costs.js"
   },
   "build": {
-    "appId": "app.syam.desktop",
+    "appId": "app.tharunkarthik.assistant",
     "files": [
       "app/**",
       "assets/**",
@@ -44,8 +44,8 @@
     "npmRebuild": false,
     "publish": {
       "provider": "github",
-      "owner": "Syam916",
-      "repo": "syam_skydive",
+      "owner": "tharunkarthikp9-nani",
+      "repo": "spidey_skydrive",
       "releaseType": "release"
     },
     "mac": {
@@ -111,7 +111,7 @@
         "assets/icon.png"
       ]
     },
-    "artifactName": "Syam-${version}-${os}-${arch}.${ext}",
+    "artifactName": "Tharun-Karthik-${version}-${os}-${arch}.${ext}",
     "extraResources": [
       "LICENSE"
     ],
@@ -123,11 +123,11 @@
       "oneClick": true,
       "perMachine": false,
       "packElevateHelper": false,
-      "artifactName": "Syam-${version}-win-${arch}-Setup.exe",
-      "shortcutName": "Syam",
-      "uninstallDisplayName": "Syam"
+      "artifactName": "Tharun-Karthik-${version}-win-${arch}-Setup.exe",
+      "shortcutName": "Tharun Karthik",
+      "uninstallDisplayName": "Tharun Karthik"
     },
-    "productName": "Syam"
+    "productName": "Tharun Karthik"
   },
   "devDependencies": {
     "@electron/asar": "4.3.4",
@@ -148,11 +148,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Syam916/syam_skydive.git"
+    "url": "git+https://github.com/tharunkarthikp9-nani/spidey_skydrive.git"
   },
-  "homepage": "https://github.com/Syam916/syam_skydive",
+  "homepage": "https://github.com/tharunkarthikp9-nani/spidey_skydrive",
   "bugs": {
-    "url": "https://github.com/Syam916/syam_skydive/issues"
+    "url": "https://github.com/tharunkarthikp9-nani/spidey_skydrive/issues"
   },
   "engines": {
     "node": ">=22.13.0"

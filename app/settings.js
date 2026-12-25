@@ -408,7 +408,7 @@ const pages = {
             value: "never",
             title: tr("Hands-free"),
             detail: tr(
-              "Syam never asks. Everything you request runs automatically, and it fixes its own mistakes.",
+              "Tharun Karthik never asks. Everything you request runs automatically, and it fixes its own mistakes.",
             ),
           },
         ],
@@ -559,7 +559,7 @@ const pages = {
   },
   updates() {
     return [
-      row("Syam " + prefs.version, "Beta", ""),
+      row("Tharun Karthik " + prefs.version, "Beta", ""),
       tip("Updates are manual in this beta."),
     ];
   },

@@ -4,26 +4,26 @@ const { Listener } = require("../app/wake");
 const { local } = require("../app/commands");
 test("live wake accepts a named shortcut but never arms unprefixed follow-ups", () => {
   const s = new Listener();
-  assert.equal(s.hear("Hey Syam, open Chrome", 1, true), "open chrome");
+  assert.equal(s.hear("Hey Tharun, open Chrome", 1, true), "open chrome");
   assert.equal(s.hear("open calculator", 2, true), undefined);
-  assert.equal(s.hear("Hey Syam", 3, true), "wake");
+  assert.equal(s.hear("Hey Tharun", 3, true), "wake");
   assert.equal(s.hear("stop", 4, true), "stop");
 });
 test("standby ignores incidental commands", () => {
   const s = new Listener();
   assert.equal(s.hear("open chrome"), undefined);
-  assert.equal(s.hear("hey syam don't open chrome"), undefined);
+  assert.equal(s.hear("hey tharun don't open chrome"), undefined);
 });
 test("wake and follow-ups expire after silence", () => {
   const s = new Listener();
-  assert.equal(s.hear("Hey sam", 0), "wake");
+  assert.equal(s.hear("Hey tarun", 0), "wake");
   assert.equal(s.hear("open calculator", 29000), "open calculator");
   assert.equal(s.hear("scroll down", 46000), "scroll down");
   assert.equal(s.hear("open chrome", 76001), undefined);
 });
 test("combined, capability question, sleep and stop", () => {
   const s = new Listener();
-  assert.equal(s.hear("Hey Syam, notepad kholo"), "open notepad");
+  assert.equal(s.hear("Hey Tharun, notepad kholo"), "open notepad");
   assert.equal(s.hear("what can you do"), "help");
   assert.equal(s.hear("go to sleep"), "sleep");
   assert.equal(s.hear("open notepad"), undefined);
@@ -31,7 +31,7 @@ test("combined, capability question, sleep and stop", () => {
 });
 test("only known non-destructive shortcuts accepted", () => {
   const s = new Listener();
-  s.hear("hey syam");
+  s.hear("hey tharun");
   for (const x of [
     "open notepad",
     "open calculator",
@@ -44,15 +44,15 @@ test("only known non-destructive shortcuts accepted", () => {
     assert.equal(s.hear(x), undefined);
 });
 
-test("Hi Syam and Hello Syam wake Syam too", () => {
+test("Hi Tharun and Hello Tharun wake Tharun too", () => {
   const { Listener } = require("../app/wake");
   const listener = new Listener();
-  assert.equal(listener.hear("Hi Syam", 0), "wake");
-  assert.equal(listener.hear("hello syam open notepad", 1), "open notepad");
+  assert.equal(listener.hear("Hi Tharun", 0), "wake");
+  assert.equal(listener.hear("hello tharun open notepad", 1), "open notepad");
 });
 test("a custom name becomes the wake word", () => {
   const s = new Listener("Asha");
   assert.equal(s.hear("Hey Asha", 0), "wake");
   assert.equal(s.hear("hey asha open chrome", 1, true), "open chrome");
-  assert.equal(s.hear("Hey Syam", 2, true), undefined);
+  assert.equal(s.hear("Hey Tharun", 2, true), undefined);
 });

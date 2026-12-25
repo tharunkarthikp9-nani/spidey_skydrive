@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10162c">
+  <title>Tharun Karthik Assistant</title>
+  <link rel="icon" href="./icons/spidy.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./commands.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><img src="./icons/spidy.svg" alt=""><div><strong>THARUN KARTHIK</strong><small>VOICE ASSISTANT</small></div></div>
+      <nav aria-label="Main navigation">
+        <button class="nav active" data-page="home"><span>⌂</span> Home</button>
+        <button class="nav" data-page="activity"><span>◷</span> Activity</button>
+        <button class="nav" data-page="contacts"><span>♙</span> Contacts</button>
+        <button class="nav" data-page="settings"><span>⚙</span> Settings</button>
+        <button class="nav" data-page="help"><span>?</span> Help</button>
+      </nav>
+      <div class="sidebar-foot">THARUN KARTHIK / V1.0</div>
+    </aside>
+    <main>
+      <header><div><div class="eyebrow">ASSISTANT CONTROL</div><h1 id="page-title">Home</h1></div><div class="status" id="status"><i></i><span>Ready</span></div></header>
+      <section id="home" class="page">
+        <div class="hero">
+          <div class="hero-copy"><div class="eyebrow">VOICE ACTIVATION</div><h2>Hey Tharun</h2><p>Start the microphone, then say “Hey Tharun” followed by a command.</p>
+            <div class="actions"><button class="primary" id="mic">● &nbsp; Start mic</button><button class="secondary" id="stop" disabled>■ &nbsp; Stop mic</button></div>
+          </div>
+          <img class="hero-art" src="./icons/spider-art.svg" alt="Original red and blue spider emblem on a web">
+        </div>
+        <div class="panel command-panel">
+          <div class="eyebrow">COMMAND INPUT</div><h2>Type a command</h2>
+          <form id="command-form"><input id="command" autocomplete="off" placeholder="Try: open YouTube" aria-label="Command" required><button class="primary" type="submit">Run →</button></form>
+          <p id="feedback" role="status" aria-live="polite">Ready for your command.</p>
+        </div>
+        <section class="panel command-panel" id="player-panel" hidden>
+          <h2>Now playing</h2><p id="video-title"></p>
+          <div id="video-frame"></div>
+          <a id="video-link" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
+          <button class="secondary" id="stop-video" type="button">Stop video</button>
+        </section>
+        <div class="eyebrow section-label">QUICK COMMANDS</div>
+        <div class="quick-grid">
+          <button data-command="open YouTube">▶ <span>Open YouTube</span></button>
+          <button data-command="what time is it">◷ <span>Tell time</span></button>
+          <button data-command="tell me a joke">✦ <span>Tell a joke</span></button>
+          <button data-command="search Google for study tips">⌕ <span>Search Google</span></button>
+        </div>
+      </section>
+      <section id="activity" class="page panel" hidden><h2>Recent activity</h2><p>Commands from this session.</p><ol id="log"></ol><button class="secondary" id="clear">Clear activity</button></section>
+      <section id="contacts" class="page panel" hidden><h2>Contacts</h2><p>Save details on this device to prepare messages.</p>
+        <form id="contact-form" class="stack"><label>Name<input id="contact-name" required placeholder="Mom"></label>
+        <label>Email (optional)<input id="contact-email" type="email" placeholder="name@example.com"></label>
+        <label>WhatsApp number with country code (optional)<input id="contact-phone" type="tel" placeholder="919876543210"></label>
+        <label>Instagram username (optional)<input id="contact-ig" placeholder="username"></label>
+        <button class="primary">Save contact</button></form><p id="contact-message" role="status"></p><ul id="contact-list"></ul>
+      </section>
+      <section id="settings" class="page panel" hidden><h2>Settings</h2>
+        <p>To find and play a song by name inside Tharun Karthik, enter a YouTube Data API key. Without a key, Tharun Karthik opens YouTube search so you can choose a video. You can also paste a YouTube video link into a play command.</p>
+        <form id="youtube-settings" class="stack"><label>YouTube Data API key<input id="youtube-key" type="password" autocomplete="off" placeholder="Enter key for this session"></label>
+        <button class="primary">Save for this session</button><button type="button" class="secondary" id="remove-key">Remove key</button></form>
+        <p id="settings-message" role="status"></p>
+      </section>
+      <section id="help" class="page panel" hidden><h2>How to use Tharun Karthik</h2>
+        <p>Click Start mic and allow microphone access. Keep the page open and say “Hey Tharun, open YouTube”. Use Stop mic to stop listening.</p>
+        <ul><li>Search or play: “play Telugu songs” opens YouTube search.</li><li>Search: “search Google for weather in Hyderabad”.</li>
+        <li>Open: “open Gmail”, “open WhatsApp”, “open Instagram” or “open GitHub”.</li>
+        <li>For playback by song name, add a YouTube Data API key in Settings. You can also say “play” followed by a YouTube video link.</li>
+        <li>Messages: save a contact first, then say “send mail to Mom saying I reached home” or “send WhatsApp to Mom saying hello”. You can type an email address directly. Gmail opens a draft for you to review and send.</li>
+        <li>Instagram: “send Instagram message to Ravi saying hello” opens the profile and copies the text if clipboard access is available.</li>
+        <li>Try “what time is it”, “what is today's date” or “tell me a joke”.</li></ul>
+        <p>Messages are prepared for review. You send them in the destination service. Voice recognition depends on browser support and may use an online speech service. Typed commands work without a microphone.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

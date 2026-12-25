@@ -51,7 +51,7 @@ function start(adapter) {
     if (nameOf.valid(saved)) name = saved;
   } catch {}
   setName(name);
-  // "Hey Syam" typed into the box counts as the wake word too.
+  // "Hey Tharun Karthik" typed into the box counts as the wake word too.
   const wakeOnly = (text) => {
     const s = String(text || "")
       .trim()
@@ -666,7 +666,7 @@ function start(adapter) {
     const text = op === "send" && typeof data === "string" ? data.trim() : "";
     if (op === "send" && (!text || text.length > 1500))
       return "Use a command up to 1,500 characters.";
-    // A typed "Hey Syam" starts the microphone listener instead of a task.
+    // A typed "Hey Tharun Karthik" starts the microphone listener instead of a task.
     if (op === "send" && wakeOnly(text)) {
       if (listener) {
         wakeState = "awake";

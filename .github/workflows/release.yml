@@ -1,4 +1,4 @@
-# Builds Syam for Windows and macOS and attaches the files to a GitHub release.
+# Builds Tharun-Karthik for Windows and macOS and attaches the files to a GitHub release.
 # Push a tag such as v0.6.0, or select an existing tag from the Actions tab.
 name: Release
 
@@ -32,9 +32,9 @@ jobs:
           if gh release view "$TAG" --json isDraft > "$RUNNER_TEMP/release.json"; then
             jq -e '.isDraft' "$RUNNER_TEMP/release.json"
           elif test -f "releases/$TAG.md"; then
-            gh release create "$TAG" --verify-tag --draft --title "Syam $TAG" --notes-file "releases/$TAG.md"
+            gh release create "$TAG" --verify-tag --draft --title "Tharun-Karthik $TAG" --notes-file "releases/$TAG.md"
           else
-            gh release create "$TAG" --verify-tag --draft --title "Syam $TAG" --generate-notes
+            gh release create "$TAG" --verify-tag --draft --title "Tharun-Karthik $TAG" --generate-notes
           fi
 
   windows:
@@ -58,11 +58,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd dist
-          cp Syam-*-win-x64-Setup.exe Syam-Windows-Setup.exe
-          cp Syam-*-win-x64.zip Syam-Windows-Portable.zip
+          cp Tharun-Karthik-*-win-x64-Setup.exe Tharun-Karthik-Windows-Setup.exe
+          cp Tharun-Karthik-*-win-x64.zip Tharun-Karthik-Windows-Portable.zip
           gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
-            Syam-*-win-x64-Setup.exe Syam-*-win-x64-Setup.exe.blockmap latest.yml \
-            Syam-*-win-x64.zip Syam-Windows-Setup.exe Syam-Windows-Portable.zip
+            Tharun-Karthik-*-win-x64-Setup.exe Tharun-Karthik-*-win-x64-Setup.exe.blockmap latest.yml \
+            Tharun-Karthik-*-win-x64.zip Tharun-Karthik-Windows-Setup.exe Tharun-Karthik-Windows-Portable.zip
 
   mac:
     needs: release
@@ -89,9 +89,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd dist
-          cp Syam-*-mac-arm64.dmg Syam-Mac-AppleSilicon.dmg
+          cp Tharun-Karthik-*-mac-arm64.dmg Tharun-Karthik-Mac-AppleSilicon.dmg
           gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
-            Syam-*-mac-arm64.dmg Syam-*-mac-arm64.zip latest-mac.yml Syam-Mac-AppleSilicon.dmg
+            Tharun-Karthik-*-mac-arm64.dmg Tharun-Karthik-*-mac-arm64.zip latest-mac.yml Tharun-Karthik-Mac-AppleSilicon.dmg
 
   publish:
     needs: [windows, mac]
@@ -105,8 +105,8 @@ jobs:
             jq -e --arg v "${TAG#v}" '
               .isDraft and
               ([.assets[] | select(.state == "uploaded" and .size > 0) | .name] as $files |
-                (["Syam-\($v)-win-x64-Setup.exe", "Syam-\($v)-win-x64-Setup.exe.blockmap",
-                  "Syam-\($v)-win-x64.zip", "Syam-Windows-Setup.exe", "Syam-Windows-Portable.zip",
-                  "Syam-\($v)-mac-arm64.dmg", "Syam-\($v)-mac-arm64.zip", "Syam-Mac-AppleSilicon.dmg",
+                (["Tharun-Karthik-\($v)-win-x64-Setup.exe", "Tharun-Karthik-\($v)-win-x64-Setup.exe.blockmap",
+                  "Tharun-Karthik-\($v)-win-x64.zip", "Tharun-Karthik-Windows-Setup.exe", "Tharun-Karthik-Windows-Portable.zip",
+                  "Tharun-Karthik-\($v)-mac-arm64.dmg", "Tharun-Karthik-\($v)-mac-arm64.zip", "Tharun-Karthik-Mac-AppleSilicon.dmg",
                   "latest.yml", "latest-mac.yml"] - $files | length == 0))'
           gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest

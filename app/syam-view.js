@@ -19,7 +19,7 @@ let current = {},
   toastTimer,
   lab = false,
   dictating = false;
-const assistantName = () => current.name || "Syam";
+const assistantName = () => current.name || "Tharun Karthik";
 const hey = () => "Hey " + assistantName();
 function tab(id) {
   for (const s of all("section")) s.hidden = s.id !== id;
@@ -72,15 +72,15 @@ function paintUpdate(d) {
     available: "Update available",
     manual: "Manual update",
     checking: "Checking for updates…",
-    installing: "Restarting Syam…",
+    installing: "Restarting Tharun Karthik…",
     downloading: "Downloading update",
   };
   const hints = {
-    available: "Click to install and restart Syam.",
+    available: "Click to install and restart Tharun Karthik.",
     current: "Click to check again.",
     waiting: "End your session, then click to restart.",
     downloading:
-      "Syam will restart after the download unless a session is active.",
+      "Tharun Karthik will restart after the download unless a session is active.",
     offline: "Check your connection and click to retry.",
     retry: "Click to retry the installation.",
     manual: "Click to open the release page.",
@@ -90,7 +90,7 @@ function paintUpdate(d) {
   $("updateBar").hidden = !downloading;
   $("updateBar").value = percent || 0;
   $("updateHint").textContent =
-    "Syam " +
+    "Tharun Karthik " +
     (version || d.version) +
     (hints[phase] ? " · " + hints[phase] : "");
   $("daily").checked = d.daily && d.packaged;

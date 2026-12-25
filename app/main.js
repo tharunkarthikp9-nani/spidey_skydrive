@@ -138,7 +138,7 @@ const {
 const { language, translate } = require("./i18n");
 let locale = "en";
 const tr = (text, values) =>
-  translate(locale, text, values).replaceAll("Opensky", "Syam");
+  translate(locale, text, values).replaceAll("Opensky", "Tharun Karthik");
 const syam = require("./syam");
 let hub;
 let visibility;
@@ -409,7 +409,7 @@ const guard = new Guard({
   reviewMode,
   patchMatches: comparePatch,
 });
-// Syam is hands-free unless someone chose to review actions in Settings.
+// Tharun Karthik is hands-free unless someone chose to review actions in Settings.
 function reviewMode() {
   return config.reviewMode || "never";
 }
@@ -527,8 +527,8 @@ updates.downloaded = () => metrics.send("update_downloaded");
 updates.announce = (version) => {
   if (!Notification.isSupported()) return;
   const notice = new Notification({
-    title: "Syam " + version + " is available",
-    body: "Open Syam to review the update.",
+    title: "Tharun Karthik " + version + " is available",
+    body: "Open Tharun Karthik to review the update.",
   });
   notice.on("click", () => hub?.show());
   notice.show();
@@ -1104,7 +1104,7 @@ function stop(message = "") {
   // The dashboard plays the closing chime and listens for the wake word.
   if (listened) hub?.notify("ended", "Voice session ended");
   visibility?.restore();
-  presence?.setToolTip("Syam");
+  presence?.setToolTip("Tharun Karthik");
   globalShortcut.unregister("Escape");
   ui("reset");
   if (message) problem(message);
@@ -1122,7 +1122,7 @@ function finish(message, kind = "done") {
   }
   guard.reset(numbers.active);
   visibility?.restore();
-  presence?.setToolTip(voice ? listeningTip() : "Syam");
+  presence?.setToolTip(voice ? listeningTip() : "Tharun Karthik");
   disarm();
   busy = false;
   end(kind, message);
@@ -1530,7 +1530,7 @@ async function execute(steps, localOnly, resolveStep) {
         let directory;
         if (s.text === "choose") {
           const picked = await dialog.showOpenDialog({
-            title: "Where should Syam save the screenshot?",
+            title: "Where should Tharun Karthik save the screenshot?",
             properties: ["openDirectory", "createDirectory"],
           });
           if (picked.canceled || !picked.filePaths[0])
@@ -1541,7 +1541,7 @@ async function execute(steps, localOnly, resolveStep) {
         const file = await taskFiles.save(image, s.text, signal, directory);
         result =
           "Screenshot saved in " +
-          (directory ? "chosen folder" : s.text || "Pictures/Syam") +
+          (directory ? "chosen folder" : s.text || "Pictures/Tharun Karthik") +
           ": " +
           file;
         hub?.notify("step", result);
@@ -1556,7 +1556,7 @@ async function execute(steps, localOnly, resolveStep) {
           s.text,
           async () => {
             const picked = await dialog.showOpenDialog({
-              title: "Choose a file for Syam",
+              title: "Choose a file for Tharun Karthik",
               properties: ["openFile"],
             });
             return picked.canceled ? null : picked.filePaths[0];
@@ -1588,7 +1588,7 @@ async function execute(steps, localOnly, resolveStep) {
         if (reviewMode() !== "never") {
           const { response } = await dialog.showMessageBox({
             type: "question",
-            title: "Syam",
+            title: "Tharun Karthik",
             message: "Attach this file to the current browser page?",
             detail:
               file +
@@ -2777,7 +2777,7 @@ else
             if (op === "chooseFile") {
               taskFiles.current = null;
               const selection = await dialog.showOpenDialog(win, {
-                title: "Choose a file for Syam",
+                title: "Choose a file for Tharun Karthik",
                 properties: ["openFile"],
               });
               if (!selection.canceled && !busy && !voice)

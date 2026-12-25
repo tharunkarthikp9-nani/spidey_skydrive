@@ -1,8 +1,9 @@
 // The assistant's name. It is the wake word and the label people see, and it
 // can be changed in the dashboard. Wake matching is lowercase.
-const DEFAULT_NAME = "Syam";
+const DEFAULT_NAME = "Tharun Karthik";
 // Windows speech mishears some names. Alternates keep the wake word reliable.
 const ALIASES = {
+  "tharun karthik": ["tharun", "tarun", "tarun karthik"],
   syam: ["sam", "siam", "see am", "sy am", "sham"],
   jarvis: ["jar vis", "service"],
 };

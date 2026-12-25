@@ -88,10 +88,10 @@ function refresh() {
   input.placeholder =
     !$("sheet").hidden && $("sheet").dataset.kind === "reply"
       ? tr("Ask a follow-up…")
-      : hint || tr("Ask Opensky…").replace("Syam", prefs?.name || "Syam");
+      : hint || tr("Ask Opensky…").replace("Tharun Karthik", prefs?.name || "Tharun Karthik");
   input.setAttribute(
     "aria-label",
-    tr("Ask Opensky").replace("Syam", prefs?.name || "Syam"),
+    tr("Ask Opensky").replace("Tharun Karthik", prefs?.name || "Tharun Karthik"),
   );
   $("words").hidden = idle || (mode === "listening" && !said);
   $("words").textContent = said;

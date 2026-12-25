@@ -462,8 +462,8 @@ const korean = {
   "Slower. You approve each step.": "더 느립니다. 단계마다 승인합니다.",
   "Hands-free": "핸즈프리",
   "Clicks and typing": "클릭과 입력",
-  "Syam never asks. Everything you request runs automatically, and it fixes its own mistakes.":
-    "Syam는 묻지 않습니다. 요청한 모든 작업을 자동으로 실행하고 실수도 스스로 고칩니다.",
+  "Tharun Karthik never asks. Everything you request runs automatically, and it fixes its own mistakes.":
+    "Tharun Karthik는 묻지 않습니다. 요청한 모든 작업을 자동으로 실행하고 실수도 스스로 고칩니다.",
   "A wrong click could send, buy or delete something. Stop still works at any time.":
     "잘못 클릭하면 전송, 구매 또는 삭제될 수 있습니다. 언제든지 중지할 수 있습니다.",
   "You can always say or press Stop.":
@@ -1169,8 +1169,8 @@ const simplifiedChinese = {
   "Slower. You approve each step.": "较慢。每一步都由你批准。",
   "Hands-free": "免手动操作",
   "Clicks and typing": "点按和输入操作",
-  "Syam never asks. Everything you request runs automatically, and it fixes its own mistakes.":
-    "Syam 不会请求确认。你要求的所有操作都会自动执行，出错时也会自行纠正。",
+  "Tharun Karthik never asks. Everything you request runs automatically, and it fixes its own mistakes.":
+    "Tharun Karthik 不会请求确认。你要求的所有操作都会自动执行，出错时也会自行纠正。",
   "A wrong click could send, buy or delete something. Stop still works at any time.":
     "误点可能会发送、购买或删除内容。你仍可随时停止。",
   "You can always say or press Stop.": "你随时可以说“停止”或按停止。",
@@ -1926,8 +1926,8 @@ const traditionalChinese = {
   "Slower. You approve each step.": "較慢。每一步都由你核准。",
   "Hands-free": "免手動操作",
   "Clicks and typing": "點按和輸入操作",
-  "Syam never asks. Everything you request runs automatically, and it fixes its own mistakes.":
-    "Syam 不會請你確認。你要求的所有操作都會自動執行，出錯時也會自行修正。",
+  "Tharun Karthik never asks. Everything you request runs automatically, and it fixes its own mistakes.":
+    "Tharun Karthik 不會請你確認。你要求的所有操作都會自動執行，出錯時也會自行修正。",
   "A wrong click could send, buy or delete something. Stop still works at any time.":
     "誤按可能會傳送、購買或刪除內容。你仍可隨時停止。",
   "You can always say or press Stop.": "你隨時可以說「停止」或按停止。",
@@ -2318,7 +2318,7 @@ function translateDocument(doc, locale) {
 
 let uiLanguage = "en";
 function tr(text, values) {
-  return translate(uiLanguage, text, values).replaceAll("Opensky", "Syam");
+  return translate(uiLanguage, text, values).replaceAll("Opensky", "Tharun Karthik");
 }
 
 function setUiLanguage(locale) {

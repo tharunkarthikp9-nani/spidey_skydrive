@@ -1,4 +1,4 @@
-// "Hey Syam, …" typed or heard: drop the wake words before matching.
+// "Hey Tharun Karthik, …" typed or heard: drop the wake words before matching.
 const nameOf = require("./name");
 let prefix = prefixFor(nameOf.DEFAULT_NAME);
 function prefixFor(name) {
