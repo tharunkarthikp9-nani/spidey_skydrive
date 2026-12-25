@@ -1,20 +1,20 @@
 :root {
-  /* Doomsday theme: smoky green, iron and brass */
+  /* Spider-Man inspired red, blue, and midnight palette */
   color-scheme: dark;
-  --color-surface-top: #101a12;
-  --color-surface-bottom: #101a12;
-  --color-surface-solid: #101a12;
-  --color-accent: #3f8a36;
-  --color-sky: #8fdc6a;
-  --color-ice: #b4ec96;
-  --color-ok: #a6d98a;
-  --color-warn: #d9b45a;
-  --color-well: #070c08;
-  --color-text: #e8efe2;
-  --color-text-2: #cfdccb;
-  --color-text-3: #93a595;
-  --color-on-light: #0a100c;
-  --color-line: #8fdc6a26;
+  --color-surface-top: #150b12;
+  --color-surface-bottom: #071426;
+  --color-surface-solid: #080d16;
+  --color-accent: #e32636;
+  --color-sky: #e32636;
+  --color-ice: #78bfff;
+  --color-ok: #78dba9;
+  --color-warn: #f1bf58;
+  --color-well: #05080f;
+  --color-text: #f5f7fb;
+  --color-text-2: #d4dfed;
+  --color-text-3: #93a5bb;
+  --color-on-light: #090c12;
+  --color-line: #e3263655;
   --surface: var(--color-surface-solid);
 }
 #bar {
@@ -22,15 +22,19 @@
 }
 #command img,
 header img {
-  border-radius: 6px;
+  border-radius: 50%;
   filter: none;
+  content: url("./spider-portrait.jpeg");
 }
 #go.mic {
-  background: var(--color-text);
-  color: var(--color-on-light);
+  background: var(--color-accent);
+  color: #fff;
 }
 #win {
-  background: var(--surface);
+  background:
+    linear-gradient(180deg, rgba(5, 9, 17, 0.76), rgba(5, 9, 17, 0.94)),
+    url("./spider-background.jpeg") center 30% / cover no-repeat,
+    var(--surface);
 }
 #sky,
 #scrim {
