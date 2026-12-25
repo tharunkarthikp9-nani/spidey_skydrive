@@ -1,4 +1,4 @@
-const CACHE='spidy-v4';
+const CACHE='spidy-v5';
 const FILES=['./','./index.html','./styles.css','./commands.js','./app.js','./manifest.webmanifest','./sidebar-web.svg','./spider-background.jpeg','./icons/spidy.svg','./icons/spider-art.svg','./icons/spidy-192.png','./icons/spidy-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('spidy-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

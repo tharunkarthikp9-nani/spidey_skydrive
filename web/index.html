@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css?v=5">
   <script defer src="./commands.js?v=5"></script>
-  <script defer src="./app.js?v=5"></script>
+  <script defer src="./app.js?v=6"></script>
 </head>
 <body>
   <div class="layout">
@@ -55,6 +55,8 @@
         </section>
       </section>
       <section id="voice" class="page panel" hidden><h2>Voice</h2><p>Start the microphone and say “Hey Tharun” followed by a command.</p>
+        <p>On Windows, you can also use voice typing in the command box with Win + H.</p>
+        <button class="secondary" id="dictation-help" type="button">Use Windows voice typing</button>
         <button class="primary" id="voice-mic">Start mic</button><button class="secondary" id="voice-stop">Stop mic</button>
         <p>Keep this page open while listening. Speech recognition depends on browser support.</p>
       </section>

@@ -48,6 +48,12 @@ if(new URLSearchParams(location.search).get('compact')==='1')document.body.class
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&listening)$('stop').click();});
 function status(text,live=false){$('status').querySelector('span').textContent=text;$('status').classList.toggle('listening',live);}
 function feedback(text){$('feedback').textContent=text;}
+function useWindowsDictation(){
+  document.querySelector('[data-page="home"]').click();
+  $('command').focus();
+  feedback('On Windows, press Win + H and speak into the command box. Press Enter to run it.');
+}
+$('dictation-help').onclick=useWindowsDictation;
 function log(command,result){
   activity.unshift({command,result,time:new Date().toLocaleTimeString()});
   activity=activity.slice(0,100);renderLog();
@@ -170,9 +176,13 @@ $('mic').onclick=()=>{
     }
   };
   recognition.onerror=e=>{
-    feedback(e.error==='network'?'Speech service could not connect. Check your internet connection and try Chrome or Edge.':
-      'Microphone: '+e.error+'. Check browser microphone permissions or use typed commands.');
     stopMic();
+    if(e.error==='network'){
+      feedback('The browser speech service could not connect. Your internet may still be working. ');
+      const fallback=document.createElement('button');
+      fallback.type='button';fallback.className='secondary';fallback.textContent='Use Windows voice typing';
+      fallback.onclick=useWindowsDictation;$('feedback').append(fallback);
+    }else feedback('Microphone: '+e.error+'. Check browser microphone permissions or use typed commands.');
   };
   recognition.onend=()=>{if(listening){try{recognition.start();}catch{stopMic();feedback('Microphone stopped. Start it again to continue.');}}};
   try{listening=true;recognition.start();micUI();feedback('Listening. Say “Hey Tharun, open YouTube”.');}
