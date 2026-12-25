@@ -17,26 +17,19 @@
   --color-line: #e3263655;
   --surface: var(--color-surface-solid);
 }
-#bar {
-  box-shadow: inset 0 0 0 1px var(--color-line);
-}
+#bar { box-shadow: inset 0 0 0 1px var(--color-line); }
 #command img,
 header img {
   border-radius: 50%;
   filter: none;
-  content: url("./spider-portrait.jpeg");
+  content: url("./WhatsApp Image 2026-12-25 at 1.34.55 PM.jpeg");
 }
-#go.mic {
-  background: var(--color-accent);
-  color: #fff;
-}
+#go.mic { background: var(--color-accent); color: #fff; }
 #win {
   background:
     linear-gradient(180deg, rgba(5, 9, 17, 0.76), rgba(5, 9, 17, 0.94)),
-    url("./spider-background.jpeg") center 30% / cover no-repeat,
+    url("./WhatsApp Image 2026-12-25 at 1.34.54 PM.jpeg") center 30% / cover no-repeat,
     var(--surface);
 }
 #sky,
-#scrim {
-  opacity: 0;
-}
+#scrim { opacity: 0; }
