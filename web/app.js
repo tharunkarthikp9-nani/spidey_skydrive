@@ -1,5 +1,17 @@
 'use strict';
 const $=id=>document.getElementById(id);
+const navIcons={
+  home:'M3 10 12 3 21 10V21H15V14H9V21H3Z',
+  voice:'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0ZM5 10a7 7 0 0 0 14 0M12 17v4',
+  connections:'M9 14l6-6M7 10l-2 2a5 5 0 0 0 7 7l2-2M10 7l2-2a5 5 0 0 1 7 7l-2 2',
+  activity:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 7v5l3 2',
+  settings:'M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+  floating:'M2 5h20v14H2ZM11 11h8v5h-8Z'
+};
+document.querySelectorAll('.nav').forEach(el=>{
+  const icon=navIcons[el.dataset.page||'floating'];
+  if(icon)el.querySelector('span').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon+'"/></svg>';
+});
 let contacts={}, activity=[], recognition=null, listening=false, armedUntil=0, lastSpeech='';
 let youtubeKey='';
 try{youtubeKey=sessionStorage.getItem('spidy-youtube-key')||'';}catch{}
@@ -21,6 +33,19 @@ function page(name){
   $('page-title').textContent=name[0].toUpperCase()+name.slice(1);
 }
 document.querySelectorAll('.nav').forEach(el=>el.addEventListener('click',()=>page(el.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>page(el.dataset.go)));
+$('local-help').onclick=()=>page('help');
+$('voice-mic').onclick=()=>$('mic').click();
+$('voice-stop').onclick=()=>$('stop').click();
+$('enable-wake').onclick=()=>$('mic').click();
+$('footer-activity').onclick=()=>page('activity');
+function openFloating(){
+  const url=new URL('./',location.href);url.searchParams.set('compact','1');
+  if(!window.open(url.href,'tharun-floating','width=620,height=420'))feedback('The floating window was blocked by your browser.');
+}
+$('floating').onclick=openFloating;$('footer-float').onclick=openFloating;
+if(new URLSearchParams(location.search).get('compact')==='1')document.body.classList.add('compact');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&listening)$('stop').click();});
 function status(text,live=false){$('status').querySelector('span').textContent=text;$('status').classList.toggle('listening',live);}
 function feedback(text){$('feedback').textContent=text;}
 function log(command,result){
@@ -47,6 +72,7 @@ function showVideo(id,title){
   frame.allowFullscreen=true;$('video-frame').append(frame);
   $('video-link').href='https://www.youtube.com/watch?v='+id;
   feedback('Video ready. Press Play in the player if autoplay is blocked.');
+  $('player-panel').scrollIntoView({behavior:'smooth',block:'center'});
 }
 $('stop-video').onclick=()=>{$('video-frame').replaceChildren();$('player-panel').hidden=true;};
 async function playSong(query){
@@ -126,16 +152,10 @@ $('contact-form').onsubmit=e=>{
 };
 renderContacts();
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-function micUI(){ $('mic').disabled=listening;$('stop').disabled=!listening;status(listening?'Listening':'Ready',listening); }
+function micUI(){ $('mic').disabled=listening;$('stop').disabled=!listening;status(listening?'Listening':'Mic off',listening); }
 function stopMic(){listening=false;armedUntil=0;if(recognition){try{recognition.stop();}catch{}}micUI();}
 $('stop').onclick=()=>{stopMic();feedback('Microphone stopped.');};
 $('mic').onclick=()=>{
-  if(window.spidyDesktop){
-    window.spidyDesktop.openVoiceBrowser().then(()=>{
-      feedback('Tharun Karthik opened in your browser. Click Start mic there and allow microphone access. Keep this desktop app open.');
-    }).catch(()=>feedback('Could not open the browser. Try the browser version using the README instructions.'));
-    return;
-  }
   if(!SpeechRecognition){feedback('Voice recognition is unavailable in this browser. Try Chrome or Edge, or type a command.');return;}
   if(listening)return;
   recognition=new SpeechRecognition();recognition.lang='en-US';recognition.continuous=true;recognition.interimResults=false;
@@ -158,11 +178,6 @@ $('mic').onclick=()=>{
   try{listening=true;recognition.start();micUI();feedback('Listening. Say “Hey Tharun, open YouTube”.');}
   catch{stopMic();feedback('Could not start the microphone.');}
 };
-if(window.spidyDesktop){
-  $('mic').textContent='●  Open browser mic';
-  $('stop').hidden=true;
-  document.querySelector('.hero-copy p').textContent='Open Tharun Karthik in your browser for voice commands. Keep this app open while using the browser version.';
-}
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }

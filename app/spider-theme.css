@@ -1,0 +1,22 @@
+:root {
+  --bg:#0a101e;--rail:#0a1427;--ink:#f3f5fb;--muted:#a3b2cb;
+  --line:#ed293b70;--hover:#263452;--accent:#ed293b;--brass:#ff4053;--good:#70c8ff;
+}
+aside {
+  background:url("sidebar-web.svg") top center / 100% 100% no-repeat,
+    linear-gradient(160deg,#95121e 0%,#46172f 34%,#102244 67%,#091426 100%);
+  border-right:2px solid #eb293c;
+}
+main {
+  background:linear-gradient(180deg,rgba(8,12,23,.65),rgba(8,12,23,.61) 48%,rgba(8,12,23,.75)),
+    url("spider-background.jpeg") center 27% / cover no-repeat,var(--bg);
+}
+aside button.selected {background:#e52636;color:#fff}
+header {border-bottom-color:#ed293b}
+#wave b:nth-child(odd){background:#ed293b}
+#wave b:nth-child(even){background:#399bff}
+form {background:#0a101e6b;border-color:#ed293b;box-shadow:none}
+.examples button {background:#101d33;color:#b8c9e5;border-color:#283b5d}
+#mic {background:#101d33}
+#send.primary {background:#ed293b;color:white}
+article,dialog {background:#0c1527ed}

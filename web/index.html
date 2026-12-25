@@ -14,43 +14,52 @@
 <body>
   <div class="layout">
     <aside class="sidebar">
-      <div class="brand"><img src="./icons/spidy.svg" alt=""><div><strong>THARUN KARTHIK</strong><small>VOICE ASSISTANT</small></div></div>
+      <div class="brand"><img src="./icons/spidy.svg" alt=""><strong>Tharun Karthik</strong></div>
       <nav aria-label="Main navigation">
         <button class="nav active" data-page="home"><span>⌂</span> Home</button>
+        <button class="nav" data-page="voice"><span>♩</span> Voice</button>
+        <button class="nav" data-page="connections"><span>♧</span> Connections</button>
         <button class="nav" data-page="activity"><span>◷</span> Activity</button>
-        <button class="nav" data-page="contacts"><span>♙</span> Contacts</button>
-        <button class="nav" data-page="settings"><span>⚙</span> Settings</button>
-        <button class="nav" data-page="help"><span>?</span> Help</button>
       </nav>
-      <div class="sidebar-foot">THARUN KARTHIK / V1.0</div>
+      <div class="sidebar-bottom">
+        <button class="nav" id="floating"><span>▣</span> Floating bar</button>
+        <button class="nav" data-page="settings"><span>⚙</span> Settings</button>
+      </div>
     </aside>
     <main>
-      <header><div><div class="eyebrow">ASSISTANT CONTROL</div><h1 id="page-title">Home</h1></div><div class="status" id="status"><i></i><span>Ready</span></div></header>
+      <header><button id="local-help" type="button">Local commands <span>⌄</span></button><h1 id="page-title" class="sr-only">Home</h1><div class="header-spacer"></div><div class="status" id="status"><i></i><span>Mic off</span></div><button class="stop-button" id="stop" disabled>■ Stop <kbd>Esc</kbd></button></header>
       <section id="home" class="page">
-        <div class="hero">
-          <div class="hero-copy"><div class="eyebrow">VOICE ACTIVATION</div><h2>Hey Tharun</h2><p>Start the microphone, then say “Hey Tharun” followed by a command.</p>
-            <div class="actions"><button class="primary" id="mic">● &nbsp; Start mic</button><button class="secondary" id="stop" disabled>■ &nbsp; Stop mic</button></div>
+        <div class="center">
+          <div class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+          <h2>What can I do for you?</h2>
+          <p class="hint">Type a command or use the microphone.</p>
+          <form id="command-form">
+            <input id="command" autocomplete="off" placeholder="Ask Tharun Karthik…" aria-label="Command" required>
+            <button id="mic" type="button" title="Start mic" aria-label="Start mic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0ZM5 10a7 7 0 0 0 14 0M12 17v4"/></svg></button>
+            <button class="primary" type="submit" title="Run command" aria-label="Run command">↑</button>
+          </form>
+          <div class="examples">
+            <button data-command="open YouTube">Open YouTube</button>
+            <button data-command="what time is it">Tell time</button>
+            <button data-command="open Gmail">Open Gmail</button>
           </div>
-          <img class="hero-art" src="./icons/spider-art.svg" alt="Original red and blue spider emblem on a web">
+          <button class="wake" id="enable-wake" type="button">Enable “Hey Tharun”</button>
+          <p id="feedback" role="status" aria-live="polite"></p>
         </div>
-        <div class="panel command-panel">
-          <div class="eyebrow">COMMAND INPUT</div><h2>Type a command</h2>
-          <form id="command-form"><input id="command" autocomplete="off" placeholder="Try: open YouTube" aria-label="Command" required><button class="primary" type="submit">Run →</button></form>
-          <p id="feedback" role="status" aria-live="polite">Ready for your command.</p>
-        </div>
+        <footer class="home-footer"><button id="footer-float">Floating bar</button><button id="footer-activity">View activity</button></footer>
         <section class="panel command-panel" id="player-panel" hidden>
           <h2>Now playing</h2><p id="video-title"></p>
           <div id="video-frame"></div>
           <a id="video-link" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
           <button class="secondary" id="stop-video" type="button">Stop video</button>
         </section>
-        <div class="eyebrow section-label">QUICK COMMANDS</div>
-        <div class="quick-grid">
-          <button data-command="open YouTube">▶ <span>Open YouTube</span></button>
-          <button data-command="what time is it">◷ <span>Tell time</span></button>
-          <button data-command="tell me a joke">✦ <span>Tell a joke</span></button>
-          <button data-command="search Google for study tips">⌕ <span>Search Google</span></button>
-        </div>
+      </section>
+      <section id="voice" class="page panel" hidden><h2>Voice</h2><p>Start the microphone and say “Hey Tharun” followed by a command.</p>
+        <button class="primary" id="voice-mic">Start mic</button><button class="secondary" id="voice-stop">Stop mic</button>
+        <p>Keep this page open while listening. Speech recognition depends on browser support.</p>
+      </section>
+      <section id="connections" class="page panel" hidden><h2>Connections</h2><p>Manage contacts for message drafts and your YouTube playback settings.</p>
+        <button class="secondary" data-go="contacts">Contacts</button><button class="secondary" data-go="settings">YouTube settings</button>
       </section>
       <section id="activity" class="page panel" hidden><h2>Recent activity</h2><p>Commands from this session.</p><ol id="log"></ol><button class="secondary" id="clear">Clear activity</button></section>
       <section id="contacts" class="page panel" hidden><h2>Contacts</h2><p>Save details on this device to prepare messages.</p>

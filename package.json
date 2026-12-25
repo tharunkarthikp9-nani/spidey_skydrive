@@ -1,7 +1,7 @@
 {
   "name": "tharun-karthik-assistant",
   "productName": "Tharun Karthik",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "description": "Voice assistant for Windows and macOS in Hindi, English and Hinglish",
   "author": "Tharun Karthik",
